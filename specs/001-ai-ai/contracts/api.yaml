@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Voichedule Internal API
+  version: 1.0.0
+  description: >
+    Internal API contract for the Voichedule mobile application. This defines the 
+    interaction between the UI/voice capture component and the core scheduling logic 
+    that communicates with Google APIs.
+
+paths:
+  /schedule:
+    post:
+      summary: Process a voice command to create a calendar entry
+      description: >
+        Takes the transcribed text from a user's voice command, sends it for AI processing, 
+        and creates an event or task in Google Calendar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleRequest'
+      responses:
+        '201':
+          description: Successfully created calendar entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+        '400':
+          description: Bad request (e.g., invalid text, missing details).
+        '500':
+          description: Internal server error (e.g., AI service or Google Calendar API failed).
+
+components:
+  schemas:
+    ScheduleRequest:
+      type: object
+      required:
+        - transcribed_text
+      properties:
+        transcribed_text:
+          type: string
+          description: The text obtained from the device's speech-to-text service.
+          example: "Schedule a team meeting for tomorrow at 3pm"
+
+    ScheduleResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the created Google Calendar event or task.
+        type:
+          type: string
+          enum: [event, task]
+        title:
+          type: string
+        startTime:
+          type: string
+          format: date-time
