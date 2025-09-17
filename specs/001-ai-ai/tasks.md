@@ -17,13 +17,13 @@
 - [x] T008 [P] Create an integration test `full_schedule_flow_test.dart` in `integration_test/` that simulates the full user flow from tapping the mic button to seeing a confirmation, mocking all external service calls.
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T009 [P] Implement the `User.dart`, `VoiceCommand.dart`, and `CalendarEntry.dart` data classes in `lib/models/` based on `data-model.md`.
-- [ ] T010 [P] Implement `GoogleAuthService.dart` in `lib/services/` to wrap the `google_sign_in` package.
-- [ ] T011 [P] Implement `SpeechRecognitionService.dart` in `lib/services/` to wrap the `speech_to_text` package.
-- [ ] T012 Implement `GeminiParsingService.dart` in `lib/services/` to call the Gemini API via the `google_generative_ai` package.
-- [ ] T013 Implement `CalendarService.dart` in `lib/services/` to interact with the Google Calendar API via the `googleapis` package.
-- [ ] T014 Implement the `ScheduleEvent` and `ScheduleState` classes in `lib/blocs/schedule_bloc.dart`.
-- [ ] T015 Implement the `ScheduleBloc` in `lib/blocs/schedule_bloc.dart`. It will orchestrate the services to process voice commands.
+- [x] T009 [P] Implement the `User.dart`, `VoiceCommand.dart`, and `CalendarEntry.dart` data classes in `lib/models/` based on `data-model.md`.
+- [x] T010 [P] Implement `GoogleAuthService.dart` in `lib/services/` to wrap the `google_sign_in` package.
+- [x] T011 [P] Implement `SpeechRecognitionService.dart` in `lib/services/` to wrap the `speech_to_text` package.
+- [x] T012 Implement `GeminiParsingService.dart` in `lib/services/` to call the Gemini API via the `google_generative_ai` package.
+- [x] T013 Implement `CalendarService.dart` in `lib/services/` to interact with the Google Calendar API via the `googleapis` package.
+- [x] T014 Implement the `ScheduleEvent` and `ScheduleState` classes in `lib/blocs/schedule_bloc.dart`.
+- [x] T015 Implement the `ScheduleBloc` in `lib/blocs/schedule_bloc.dart`. It will orchestrate the services to process voice commands.
 
 ## Phase 3.4: Integration
 - [ ] T016 Implement the `ScheduleScreen.dart` widget in `lib/ui/screens/`. It will contain the UI elements and interact with the `ScheduleBloc`.
